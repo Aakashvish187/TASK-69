@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GUCPC - Student Result Management System</title>
+    <script src="https://cdn.tailwindcss.com/3.4.16"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1e3a8a',
+                        secondary: '#ec4899'
+                    },
+                    borderRadius: {
+                        'none': '0px',
+                        'sm': '4px',
+                        DEFAULT: '8px',
+                        'md': '12px',
+                        'lg': '16px',
+                        'xl': '20px',
+                        '2xl': '24px',
+                        '3xl': '32px',
+                        'full': '9999px',
+                        'button': '8px'
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .grade-a-plus { 
+            background: linear-gradient(135deg, #10b981, #059669); 
+        }
+        .grade-a { 
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8); 
+        }
+        .grade-b { 
+            background: linear-gradient(135deg, #f59e0b, #d97706); 
+        }
+        .grade-c { 
+            background: linear-gradient(135deg, #eab308, #ca8a04); 
+        }
+        .grade-fail { 
+            background: linear-gradient(135deg, #ef4444, #dc2626); 
+        }
+        .form-container {
+            transition: all 0.3s ease-in-out;
+        }
+        .result-container {
+            transition: all 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <div class="max-w-4xl mx-auto px-4 py-8">
+        <!-- Header Section -->
+        <header class="text-center mb-12">
+            <div class="flex items-center justify-center mb-4">
+                <h1 class="text-5xl font-bold">
+                    <span class="text-primary">GU</span><span class="text-secondary">CPC</span>
+                </h1>
+            </div>
+            <p class="text-gray-600 text-lg">Gujarat University Computer Programming College</p>
+            <p class="text-gray-500">Student Result Management System</p>
+        </header>
+
+        <!-- Student Information Form -->
+        <div id="form-section" class="form-container bg-white rounded-2xl shadow-lg p-8 mb-8">
+            <h2 class="text-2xl font-semibold text-gray-800 mb-6">Student Information Form</h2>
+            
+            <form id="student-form" class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Student Name</label>
+                        <input type="text" id="student-name" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                    </div>
+                    
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Roll Number</label>
+                        <input type="number" id="roll-number" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Semester</label>
+                    <select id="semester" required 
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm pr-8">
+                        <option value="">Select Semester</option>
+                        <option value="1">Semester 1</option>
+                        <option value="2">Semester 2</option>
+                        <option value="3">Semester 3</option>
+                    </select>
+                </div>
+
+                <div id="subjects-section" class="hidden">
+                    <h3 class="text-lg font-medium text-gray-800 mb-4">Subject Marks (Out of 100)</h3>
+                    <div id="subjects-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    </div>
+                </div>
+
+                <button type="submit" 
+                        class="w-full bg-primary hover:bg-blue-800 text-white font-medium py-3 px-6 rounded-button transition-colors">
+                    Submit & Generate Result
+                </button>
+            </form>
+        </div>
+
+        <!-- Result Display Section -->
+        <div id="result-section" class="result-container hidden bg-white rounded-2xl shadow-lg p-8">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-bold">
+                    <span class="text-primary">GU</span><span class="text-secondary">CPC</span>
+                </h2>
+                <p class="text-gray-600 mt-2">Gujarat University Computer Programming College</p>
+                <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-4"></div>
+            </div>
+
+            <div class="bg-gray-50 rounded-xl p-6 mb-6">
+                <h3 class="text-xl font-semibold text-gray-800 mb-4">Student Information</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <span class="text-gray-600 text-sm">Student Name:</span>
+                        <p id="result-name" class="font-medium text-gray-800"></p>
+                    </div>
+                    <div>
+                        <span class="text-gray-600 text-sm">Roll Number:</span>
+                        <p id="result-roll" class="font-medium text-gray-800"></p>
+                    </div>
+                    <div>
+                        <span class="text-gray-600 text-sm">Semester:</span>
+                        <p id="result-semester" class="font-medium text-gray-800"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-gray-50 rounded-xl p-6">
+                    <h3 class="text-lg font-semibold text-gray-800 mb-4">Subject Marks</h3>
+                    <div id="subject-marks-list" class="space-y-3">
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <div class="bg-gray-50 rounded-xl p-6">
+                        <h3 class="text-lg font-semibold text-gray-800 mb-4">Result Summary</h3>
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Total Marks:</span>
+                                <span class="font-medium">500</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Obtained Marks:</span>
+                                <span id="obtained-marks" class="font-medium"></span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Percentage:</span>
+                                <span id="percentage" class="font-medium"></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="grade-card" class="rounded-xl p-6 text-white text-center">
+                        <h3 class="text-2xl font-bold mb-2" id="grade-text"></h3>
+                        <p id="grade-message" class="text-lg"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-8">
+                <button onclick="resetForm()" 
+                        class="bg-gray-600 hover:bg-gray-700 text-white font-medium py-3 px-6 rounded-button transition-colors">
+                    Calculate Another Result
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Semester subjects data
+        const semesterSubjects = {
+            1: [
+                "Fundamental of Operating System",
+                "Web Technology - I",
+                "Network Essentials", 
+                "Basic Application Programming",
+                "Communication Skill"
+            ],
+            2: [
+                "Linux Essentials",
+                "Server Administration - I",
+                "Python Programming",
+                "Database Management System",
+                "Language and Literature - II"
+            ],
+            3: [
+                "Linux Administration",
+                "Software Development using JAVA",
+                "DevOps Foundation",
+                "Scripting Language",
+                "Server Administration"
+            ]
+        };
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function() {
+            const semesterSelect = document.getElementById('semester');
+            const subjectsSection = document.getElementById('subjects-section');
+            const subjectsContainer = document.getElementById('subjects-container');
+            const form = document.getElementById('student-form');
+
+            // Handle semester selection
+            semesterSelect.addEventListener('change', function() {
+                const semester = this.value;
+                if (semester) {
+                    showSubjects(semester);
+                } else {
+                    subjectsSection.classList.add('hidden');
+                }
+            });
+
+            // Display subjects based on semester
+            function showSubjects(semester) {
+                const subjects = semesterSubjects[semester];
+                subjectsContainer.innerHTML = '';
+                
+                subjects.forEach((subject, index) => {
+                    const subjectDiv = document.createElement('div');
+                    subjectDiv.innerHTML = `
+                        <label class="block text-sm font-medium text-gray-700 mb-2">${subject}</label>
+                        <input type="number" id="subject-${index}" min="0" max="100" required 
+                               class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent text-sm"
+                               placeholder="Enter marks (0-100)">
+                    `;
+                    subjectsContainer.appendChild(subjectDiv);
+                });
+                
+                subjectsSection.classList.remove('hidden');
+            }
+
+            // Handle form submission
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const name = document.getElementById('student-name').value;
+                const rollNumber = document.getElementById('roll-number').value;
+                const semester = document.getElementById('semester').value;
+                
+                const subjects = semesterSubjects[semester];
+                const marks = [];
+                let totalObtained = 0;
+                
+                // Validate and collect marks
+                for (let i = 0; i < 5; i++) {
+                    const markInput = document.getElementById(`subject-${i}`);
+                    const mark = parseInt(markInput.value);
+                    
+                    if (isNaN(mark) || mark < 0 || mark > 100) {
+                        alert('Please enter valid marks between 0 and 100 for all subjects');
+                        return;
+                    }
+                    
+                    marks.push(mark);
+                    totalObtained += mark;
+                }
+                
+                const percentage = (totalObtained / 500) * 100;
+                const grade = calculateGrade(percentage);
+                
+                displayResult(name, rollNumber, semester, subjects, marks, totalObtained, percentage, grade);
+            });
+        });
+
+        // Calculate grade based on percentage
+        function calculateGrade(percentage) {
+            if (percentage > 90) return { grade: 'A+', message: 'Outstanding Performance!', class: 'grade-a-plus' };
+            if (percentage >= 70) return { grade: 'A', message: 'Excellent Performance!', class: 'grade-a' };
+            if (percentage >= 50) return { grade: 'B', message: 'Good Performance!', class: 'grade-b' };
+            if (percentage >= 35) return { grade: 'C', message: 'Satisfactory Performance!', class: 'grade-c' };
+            return { grade: 'FAIL', message: 'Need Improvement!', class: 'grade-fail' };
+        }
+
+        // Display the result
+        function displayResult(name, rollNumber, semester, subjects, marks, totalObtained, percentage, grade) {
+            // Populate student information
+            document.getElementById('result-name').textContent = name;
+            document.getElementById('result-roll').textContent = rollNumber;
+            document.getElementById('result-semester').textContent = `Semester ${semester}`;
+            document.getElementById('obtained-marks').textContent = totalObtained;
+            document.getElementById('percentage').textContent = `${percentage.toFixed(2)}%`;
+            
+            // Populate subject marks list
+            const subjectMarksList = document.getElementById('subject-marks-list');
+            subjectMarksList.innerHTML = '';
+            
+            subjects.forEach((subject, index) => {
+                const div = document.createElement('div');
+                div.className = 'flex justify-between items-center py-2 border-b border-gray-200 last:border-b-0';
+                div.innerHTML = `
+                    <span class="text-gray-700 text-sm">${subject}</span>
+                    <span class="font-medium">${marks[index]}/100</span>
+                `;
+                subjectMarksList.appendChild(div);
+            });
+            
+            // Set grade card
+            const gradeCard = document.getElementById('grade-card');
+            gradeCard.className = `rounded-xl p-6 text-white text-center ${grade.class}`;
+            document.getElementById('grade-text').textContent = grade.grade;
+            document.getElementById('grade-message').textContent = grade.message;
+            
+            // Show result section and hide form
+            document.getElementById('form-section').classList.add('hidden');
+            document.getElementById('result-section').classList.remove('hidden');
+        }
+
+        // Reset form for new calculation
+        function resetForm() {
+            document.getElementById('student-form').reset();
+            document.getElementById('subjects-section').classList.add('hidden');
+            document.getElementById('form-section').classList.remove('hidden');
+            document.getElementById('result-section').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
